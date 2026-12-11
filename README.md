@@ -1,2 +1,3 @@
-# gooddeed-g-task-escrow
-GoodDeed G$ Task Escrow, built with GoodBuild
+# GoodDeed G$ Task Escrow
+
+Built with [GoodBuild](https://goodbuildit.xyz). Edits made in GoodBuild are pushed here automatically.

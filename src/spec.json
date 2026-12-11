@@ -1,0 +1,311 @@
+{
+  "summary": "GoodDeed is a community task and reward marketplace on Celo where people post useful work (design, coding, tutoring, writing, volunteering) with a G$ reward, others accept it and submit the finished work, and the poster approves it to pay out. This first milestone is a complete local/demo marketplace: every flow works on saved demo data in the browser, clearly labelled, with live G$ escrow and payments switched off until the contract milestone.",
+  "direction": "Warm market on the Forest palette: cream-sand page with deep forest-green bands, Fraunces display serif for headlines against Plus Jakarta Sans body, generous photo-free cards with thin borders, round reward chips and slight rounded corners, calm and human, like a village notice board done properly.",
+  "pages": [
+    {
+      "route": "/",
+      "purpose": "Marketplace home: what GoodDeed is, live counters, the open task board with search and category filters, and the poster's own tasks / worker's accepted tasks once they pick an identity.",
+      "elements": [
+        "Hero: eyebrow chip 'Demo preview, no real money yet', headline about turning everyday skills into G$ work, one sentence mission, buttons 'Browse tasks' and 'Pos",
+        "Demo banner Notice (warning tone): 'Demo mode: tasks, rewards and approvals are saved in this browser only. Live G$ escrow and payments arrive with the contract",
+        "Identity bar: 'Demo profile' picker (choose who you are: existing demo people and anyone who has signed in with a wallet), or 'Sign in with wallet' button, with",
+        "Stat row with tabular numbers: Open tasks, G$ reward on the board, Tasks completed, People earning",
+        "Task board with header 'Open tasks', RefreshButton, search input labelled 'Search tasks' and category Select labelled 'Category' (All, Design, Programming, Tuto",
+        "Task cards: category badge, title, reward '250 G$', poster short address, posted date, 'Accept task' button (or 'Your task' for own tasks)",
+        "Empty state when no tasks match: 'No open tasks match. Try another category, or post the first one.'",
+        "Sections 'My posted tasks' and 'My accepted tasks' with status badges (Open, Waiting for review, Changes requested, Paid) shown when an identity is picked, Refr",
+        "How it works: three numbered steps Fund, Do, Approve"
+      ]
+    },
+    {
+      "route": "/post",
+      "purpose": "Post a new task with a G$ reward held aside for the worker.",
+      "elements": [
+        "Heading 'Post a task' and one line about the reward being held until the poster approves the work",
+        "Form: Title (label 'Task title'), Category select, Description textarea, Reward in G$ input with 'G$' suffix and quick amount buttons (50, 100, 250, 500), Deadl",
+        "Preview chip showing the parsed reward and 'held in demo escrow'",
+        "Button 'Post task' disabled until title, description and a positive reward are filled; error Notice for invalid reward",
+        "Success Notice 'Task posted. 250 G$ held in demo escrow.' with a link back to the board",
+        "Signed-out state: explain they need a demo profile to post, button 'Pick a demo profile'"
+      ]
+    },
+    {
+      "route": "/task/:key",
+      "purpose": "One task's full detail and its whole lifecycle: accept, submit work, request changes, approve and pay.",
+      "elements": [
+        "Back link to the board, category badge, title, reward chip 'Reward 250 G$', status badge",
+        "Description, poster and worker addresses (short, with copy-free plain text), deadline, posted date",
+        "Reward timeline: Funded (demo), Accepted, Submitted, Changes requested, Approved and paid, each with its timestamp or 'not yet'",
+        "For an open task not yours: 'Accept task' button",
+        "For the worker holding it: textarea 'What did you do?' plus 'Submit work' button",
+        "For the poster: submitted work text, 'Request changes' and 'Approve and pay 250 G$' buttons; approving shows success Notice 'Paid 250 G$ to the worker (demo)'",
+        "Notice explaining demo amounts are not real G$",
+        "Signed-out or wrong-person view: Notice describing what happens next and a button to pick a demo profile"
+      ]
+    },
+    {
+      "route": "/about",
+      "purpose": "Why GoodDeed exists, how the G$ escrow flow will work once live, and what is demo today.",
+      "elements": [
+        "Mission statement from the request",
+        "How it works: post and fund, someone accepts, work submitted, poster approves, G$ released",
+        "What is demo today vs coming: live contract escrow on Celo, real G$ payments, wallet ownership of tasks",
+        "FAQ accordion: What is G$?, Who decides a task is done?, When will real payments start?, How do I get a demo profile?"
+      ]
+    },
+    {
+      "route": "*",
+      "purpose": "Not found page with a link back to the board.",
+      "elements": [
+        "Heading 'This page wandered off', link 'Back to the task board'"
+      ]
+    }
+  ],
+  "contracts": [],
+  "data": [
+    {
+      "collection": "tasks",
+      "rules": "{\"create\": \"signed-in\", \"read\": [\"anyone\"], \"update\": [\"writer\"], \"delete\": [\"writer\"], \"fields\": {\"title\": \"string\", \"description\": \"string\", \"category\": \"string\", \"reward\": \"number\", \"poster\": \"string\", \"posterName\": \"string\", \"worker\": \"string\", \"workerName\": \"string\", \"status\": \"string\", \"submis"
+    },
+    {
+      "collection": "profiles",
+      "rules": "{\"create\": \"signed-in\", \"read\": [\"anyone\"], \"update\": [\"writer\"], \"delete\": [\"writer\"], \"fields\": {\"name\": \"string\", \"bio\": \"string\", \"demo\": \"boolean\"}}"
+    }
+  ],
+  "acceptance": [
+    {
+      "name": "Board loads with demo labelling and open tasks",
+      "needs": "local",
+      "steps": [
+        {
+          "goto": "/"
+        },
+        {
+          "expect": {
+            "text": "Demo mode"
+          }
+        },
+        {
+          "expect": {
+            "text": "Open tasks"
+          }
+        },
+        {
+          "expect": {
+            "text": "Accept task"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Search filters the board",
+      "needs": "local",
+      "steps": [
+        {
+          "goto": "/"
+        },
+        {
+          "fill": {
+            "label": "Search tasks"
+          },
+          "value": "logo"
+        },
+        {
+          "wait": 300
+        },
+        {
+          "expect": {
+            "hidden": "Tutor a JSS student in maths"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Category filter narrows the board",
+      "needs": "local",
+      "steps": [
+        {
+          "goto": "/"
+        },
+        {
+          "fill": {
+            "label": "Category"
+          },
+          "value": "Tutoring"
+        },
+        {
+          "wait": 300
+        },
+        {
+          "expect": {
+            "text": "Tutor a JSS student in maths"
+          }
+        },
+        {
+          "expect": {
+            "hidden": "Design a logo for the market co-op"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Post a task with a G$ reward",
+      "needs": "local",
+      "steps": [
+        {
+          "goto": "/post"
+        },
+        {
+          "expect": {
+            "text": "Post a task"
+          }
+        },
+        {
+          "click": {
+            "text": "Pick a demo profile"
+          }
+        },
+        {
+          "fill": {
+            "label": "Task title"
+          },
+          "value": "Mend the community garden fence"
+        },
+        {
+          "fill": {
+            "label": "Description"
+          },
+          "value": "Two panels are broken near the gate; bring your own tools."
+        },
+        {
+          "fill": {
+            "label": "Reward in G$"
+          },
+          "value": "120"
+        },
+        {
+          "click": {
+            "role": "button",
+            "name": "Post task"
+          }
+        },
+        {
+          "expect": {
+            "text": "held in demo escrow"
+          }
+        },
+        {
+          "goto": "/"
+        },
+        {
+          "expect": {
+            "text": "Mend the community garden fence"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Accept a task and submit work",
+      "needs": "local",
+      "steps": [
+        {
+          "goto": "/"
+        },
+        {
+          "click": {
+            "text": "Pick a demo profile"
+          }
+        },
+        {
+          "click": {
+            "role": "button",
+            "name": "Accept task"
+          }
+        },
+        {
+          "expect": {
+            "text": "What did you do?"
+          }
+        },
+        {
+          "fill": {
+            "label": "What did you do?"
+          },
+          "value": "Sent three draft logos and the source files."
+        },
+        {
+          "click": {
+            "role": "button",
+            "name": "Submit work"
+          }
+        },
+        {
+          "expect": {
+            "text": "Waiting for review"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Poster approves and pays the reward",
+      "needs": "local",
+      "steps": [
+        {
+          "goto": "/"
+        },
+        {
+          "click": {
+            "text": "Pick a demo profile"
+          }
+        },
+        {
+          "click": {
+            "text": "Waiting for review"
+          }
+        },
+        {
+          "expect": {
+            "text": "Approve and pay"
+          }
+        },
+        {
+          "click": {
+            "role": "button",
+            "name": "Approve and pay"
+          }
+        },
+        {
+          "expect": {
+            "text": "demo"
+          }
+        }
+      ]
+    },
+    {
+      "name": "About page explains what is demo",
+      "needs": "local",
+      "steps": [
+        {
+          "goto": "/about"
+        },
+        {
+          "expect": {
+            "text": "GoodDollar"
+          }
+        },
+        {
+          "expect": {
+            "text": "demo"
+          }
+        }
+      ]
+    }
+  ],
+  "outOfScope": [
+    "The GoodDeed escrow contract, real G$ funding, wallet-signed transactions and live payouts (later milestone)",
+    "Disputes and arbitration with a third party",
+    "Uploading files or images as proof of work",
+    "Notifications or deadlines reminders",
+    "Rating and reviewing the other party"
+  ]
+}

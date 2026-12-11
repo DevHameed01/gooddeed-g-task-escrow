@@ -1,0 +1,36 @@
+{
+  "collections": {
+    "tasks": {
+      "create": "anyone",
+      "read": ["anyone"],
+      "update": ["writer"],
+      "delete": ["writer", "owner"],
+      "fields": {
+        "title": "string",
+        "description": "string",
+        "category": "string",
+        "reward": "number",
+        "poster": "string",
+        "posterName": "string",
+        "worker": "string",
+        "workerName": "string",
+        "status": "string",
+        "submission": "string",
+        "deadline": "string",
+        "fundedAt": "string",
+        "acceptedAt": "string",
+        "submittedAt": "string",
+        "changedAt": "string",
+        "paidAt": "string",
+        "demo": "boolean"
+      }
+    },
+    "profiles": {
+      "create": "anyone",
+      "read": ["anyone"],
+      "update": ["writer"],
+      "delete": ["writer", "owner"],
+      "fields": { "name": "string", "bio": "string", "demo": "boolean" }
+    }
+  }
+}
